@@ -1,9 +1,11 @@
 # LOGILESS（ロジレス）出典一覧
 
+更新日 2026-12-24（ループ2）
+
 対象：LOGILESS（株式会社ロジレス）。EC（ネット通販）向けの受注管理と倉庫管理を一体にしたクラウドサービス。
 用語：WMS＝倉庫管理システム（Warehouse Management System）、OMS＝受注管理システム（Order Management System）、API＝外部システムとデータをやり取りする窓口（Application Programming Interface）、SKU＝在庫管理の最小単位（Stock Keeping Unit）、3PL＝物流業務の代行事業者（Third Party Logistics）、CSV＝カンマ区切りのデータファイル。
 
-アクセス日はすべて 2026-12-24。種別：公式＝公式サイト、ヘルプ＝公式ヘルプセンター、API＝公式開発者向け文書、報道＝業界メディア、事例＝公式導入事例、口コミ＝レビューサイト、二次＝第三者による整理。
+アクセス日はすべて 2026-12-24。種別：公式＝公式サイト、ヘルプ＝公式ヘルプセンター、API＝公式開発者向け文書、報道＝業界メディア、事例＝公式導入事例、口コミ＝レビューサイト、二次＝第三者による整理、動画＝公式YouTube。
 
 | # | URL | 種別 | 一行メモ |
 |---|---|---|---|
@@ -76,7 +78,38 @@
 | S67 | https://support.logiless.com/27134/ | ヘルプ | 2026年7月7日お知らせ。CT30XP追加（月7,000円）、BT-A500新規は月10,000円に改定（8月17日申請分から）（2026-12-24追加） |
 | S68 | https://www.logi-today.com/990424 | 報道 | 2026年8月21日、ROMSのケース自動倉庫Nano-StreamとPlus[WMS]をAPI接続。商品マスタ・入出庫指示・在庫を自動送受信（2026-12-24追加） |
 | S69 | https://corp.logiless.com/news/information/pricing-revision-20250410/ | 公式 | 2025年7月1日からの新料金プラン。ライトはチャットのみ、スタンダードからライトへの変更は年1回（2026-12-24追加） |
+| S70 | https://www.youtube.com/channel/UC-TVczNMlufNNj10WMvvazQ/videos | 動画 | 公式YouTubeチャンネル。14本（オペレーター機能紹介38〜59秒×10本（タイトル画面に2024年4月の表記）、ほか紹介動画）。動画本体と多くの字幕は YouTube のボット確認・429で取得不可、再試行も同じ（ループ2追加） |
+| S71 | https://www.youtube.com/watch?v=xNbmq9ROjPM | 動画 | 「ネットショップ業務の自動化【受注マクロ機能編】」144秒。自動生成サムネイル4枚でマクロ編集画面の構造と工程比較図を確認（ループ2追加） |
+| S72 | https://www.youtube.com/watch?v=g23E4JhBhs0 | 動画 | 「オペレーター機能紹介：出荷モデル」55秒。サムネイルで編集フォームの構造、テロップでグループ名のカスタマイズ（ループ2追加） |
+| S73 | https://www.youtube.com/watch?v=5w7pyQraCwU | 動画 | 「出荷予定日の自動入力」39秒。サムネイルで曜日・都道府県別リードタイムの設定フォーム（ループ2追加） |
+| S74 | https://www.youtube.com/watch?v=5sGMEQJX1PU | 動画 | 「サイズ係数」51秒。画面の大半が図解で隠れる（ループ2追加） |
+| S75 | https://www.youtube.com/watch?v=53SD-oQnwNU | 動画 | 製品紹介（字幕あり）153秒。字幕を取得。マクロの例（おまけ追加、サイズで配送方法変更、離島は自動出荷停止）0:43〜0:55（ループ2追加） |
+| S76 | https://www.youtube.com/watch?v=HG8Ap-mhb4M | 動画 | 「複数拠点利用」53秒。既定の出荷元倉庫と自動振分、振分条件（都道府県・配送方法・支払方法）（ループ2追加） |
+| S77 | https://www.youtube.com/watch?v=JaO9a7v-t1s | 動画 | 「複数荷主を1アカウントで」46秒（ループ2追加） |
+| S78 | https://www.youtube.com/watch?v=qrCyvoSUmAI ほか（V3ZlmPGKC2c、OuYceu6jNjA、nCtBSOU-WYw、CBXcAB9kdiw） | 動画 | 出荷伝票のマクロ、倉庫間移動、エクスポート、インポート、荷姿管理。イラストとテロップのみ（ループ2追加） |
+| S79 | https://support.logiless.com/operator/setup/shipping-operations/ | ヘルプ | 出荷作業の流れ。伝票ステータスと配送ステータスの2軸の図（タブ構成の画面写真つき、2019年8月の画像）、標準手順6段階（ループ2追加） |
+| S80 | https://support.logiless.com/operator/shipment/outbound-deliveries/ | ヘルプ | 出荷伝票の管理。保留／解除、出荷作業開始の取消、出荷完了の取消と在庫ログ（ループ2追加） |
+| S81 | https://support.logiless.com/merchant/order-management/sales-orders/order-processing/ | ヘルプ | 受注処理の早見表。状態ごとの条件、引当の判定順、受注一覧・受注詳細・明細行・出荷伝票タブの画面写真（2020年11月〜2024年10月の画像）（ループ2追加） |
+| S82 | https://support.logiless.com/merchant/order-management/sales-orders/cancel-sales-orders/ | ヘルプ | 受注のキャンセル。出荷作業中は不可、在庫はフリーに戻り他の受注へ自動引当（ループ2追加） |
+| S83 | https://support.logiless.com/faq/3921/ | ヘルプ | 出荷作業中の受注を取り消したいとき。倉庫に出荷待ちへ戻してもらう（ループ2追加） |
+| S84 | https://support.logiless.com/merchant/order-management/shipping-confirmations/ | ヘルプ | 出荷通知ファイルの生成条件と手順（ループ2追加） |
+| S85 | https://support.logiless.com/merchant/order-management/sales-orders/cancel-sales-order-line/ | ヘルプ | 明細行のキャンセル（1件／まとめて）（ループ2追加） |
+| S86 | https://support.logiless.com/merchant/order-management/outbound-deliveries/virtual-shipment/ | ヘルプ | 荷主側で出荷済みとして扱う。在庫はフリーに戻る、取消不可（ループ2追加） |
+| S87 | https://support.logiless.com/merchant/order-management/outbound-deliveries/partition-outbound-delivery/ | ヘルプ | 出荷伝票の分割（手動・自動）、条件、複数拠点の自動引当、分割時の出荷実績の送信（ループ2追加） |
+| S88 | https://support.logiless.com/merchant/order-management/on_processed_event/ | ヘルプ | 受注確定時イベント（ループ2追加） |
+| S89 | https://support.logiless.com/faq/27240/ | ヘルプ | 入荷後にフリー在庫が増えない理由。入庫でフリー在庫が増え引当が行われる（ループ2追加） |
+| S90 | https://www.logiless.com/platforms/shopify/ | 公式 | Shopify連携。受注・出荷実績・在庫 約5分、入金 約1時間、未払い自動キャンセル反映、ロケーション1つ（ループ2追加） |
+| S91 | https://www.logiless.com/platforms/amazon/ | 公式 | Amazon連携。受注・入金・在庫 約5分、出荷実績 約20分、購入者キャンセル反映（ループ2追加） |
+| S92 | https://www.logiless.com/platforms/yahoo/ | 公式 | Yahoo!ショッピング連携。受注・在庫 約5分、出荷実績 約30分（ループ2追加） |
+| S93 | https://www.aspicjapan.org/asu/review?service_id=83051 | 口コミ | ASPIC。掲載34件・平均4.4、表示10件を読む（2026年10〜11月の投稿）（ループ2追加） |
+| S94 | https://boxil.jp/service/12205/reviews/ | 口コミ | BOXIL の口コミ一覧。14件・平均4.64、各件の属性と要望（ループ2追加） |
+| S95 | https://app2.logiless.com/developer/documents/type/document_status ほか同階層の値の定義ページ（引当・配送・明細・入金・承認・入荷予定・入荷予定カテゴリ・在庫操作区分・商品区分・連携エラー種別など） | API | 状態値の一覧（ループ2追加） |
+| S96 | https://app2.logiless.com/developer/documents/interface/sales_order ほか同階層の資源ページ17件 | API | 資源ごとの操作と項目（ループ2追加） |
+| S97 | https://meetsmore.com/products/logiless-ec | 口コミ | ミツモア。口コミ0件（ループ2追加） |
 
 ## 集められなかったもの
-- 公式のデモ動画・ウェビナー録画（YouTube）：検索2回とYouTube検索ページの取得を試したが、該当動画を確認できなかった。2026-12-24の検証でも検索2回で見つからず。動画由来の画面情報はゼロ。
-- X（旧Twitter）・note の利用者投稿：今回は未収集。
+- 公式のデモ動画・ウェビナー録画（YouTube）：ループ1では見つからず。ループ2で公式チャンネル（S70）を特定。ただし動画本体はボット確認で取得できず、フレームは YouTube 公開のサムネイル4枚ずつに限られる。ウェビナー録画は見つからない。
+- X（旧Twitter）・note の利用者投稿：ループ2で検索したが該当投稿なし。
+- ITreview：ループ2でも503（再試行1回、個別レビューURLも同じ）。
+- アイミツ（saas.imitsu.jp）：ページ本文が空で読めず。
+- OMS側（ネクストエンジン、TEMPOSTAR、クロスモール）のヘルプで LOGILESS を説明する記事：検索2回で見つからず（LOGILESS は OMS 内蔵のため、外部 OMS と組む前提の記事がないと推測）。
