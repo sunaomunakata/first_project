@@ -2,6 +2,8 @@
 
 更新日 2026-12-24（ループ3）。料金ページはすべてこの日に取り直した。
 
+（ループ4の追記）AL の件数帯の推計、BA の計算、初年度の額を足した更新版は research/loop4/price-gaps.md 5章。この文書の数字は上書きしていない。6章の理由1の根拠は research/loop4/customer-and-fees.md 2.3節で補った（3PL の料金表11社はすべて出荷1件ごとの単価、明細行での請求は0社）。
+
 用語：WMS（Warehouse Management System、倉庫管理システム）、EC（ネット通販）、3PL（Third Party Logistics、物流代行事業者）、OMS（Order Management System、受注管理システム）、POS（Point of Sale、店舗レジ）、HT（ハンディターミナル、バーコードを読む専用の携帯端末）、荷主（商品の持ち主。3PL に出荷を任せる EC 事業者など）、従量（使った量に比例する課金）、明細行（1枚の出荷伝票に載る商品の行）。
 製品の略号：LZ＝ロジザードZERO、CT＝クラウドトーマス、LL＝LOGILESS、AL＝Air Logi、CO＝COOOLa、CI＝ci.Himalayas、LK＝ロジクラ、BA＝BRAIN AEGIS（CT の提供元の別製品）。
 タグ：seen＝この回に取得したページで読んだ／inferred＝読んだ数字からの計算や推測／unknown＝公開情報で分からない。出典番号は末尾の「出典」に URL つきで置く（既存の products/*/sources.md の番号を使い、新しいものは R 番号）。

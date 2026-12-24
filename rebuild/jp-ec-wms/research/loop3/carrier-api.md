@@ -2,6 +2,8 @@
 
 更新日 2026-12-24（ループ3）
 
+（ループ4の追記）この文書の unknown の多くは research/loop4/carrier-docs.md で更新した。印刷形式・発行済データの取得・再印刷は seen、取消 API は「公開情報では不明（ヤマトは画面で削除、運賃は集荷の読み取りで発生）」で確定。簡易仕様書の PDF は公開ページから張られているが、2026-12-24 時点で 403 で取得できない。佐川の申込は連携事業者が窓口（seen）。佐川・日本郵便・西濃の料金・審査基準は公開情報では不明で確定。
+
 用語：API（Application Programming Interface、システム同士を自動でつなぐ窓口）、CSV（カンマ区切りの表形式ファイル）、WMS（倉庫管理システム）、OMS（Order Management System、受注管理システム）、EDI（Electronic Data Interchange、企業間の電子データ交換）、PDF（印刷用の文書ファイル形式）、MVP（Minimum Viable Product、最初に出す最小限の製品）、3PL（物流代行事業者）。
 「後発行」＝ピッキング・検品の後に送り状を出すこと（「後出し」とも）。「先発行」＝ピッキング前に送り状を印刷しておくこと。
 略号：LZ＝ロジザードZERO、LL＝LOGILESS、AL＝Air Logi、LK＝ロジクラ、CT＝クラウドトーマス、CO＝COOOLa。出典番号は本ファイル内の CA:Sn（末尾の一覧）。
