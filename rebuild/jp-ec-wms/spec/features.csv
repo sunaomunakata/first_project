@@ -20,15 +20,19 @@ B-03,B,期限まで残り日数での引当停止,期限まで設定日数を切
 B-04,B,シリアル番号の記録,出荷時にシリアル番号を読み記録する,next,logizard-zero;cloud-thomas;air-logi;cooola,seen,LZ:S2;CT:S5;AL:S15;CO:S17
 B-05,B,在庫区分（良品・不良・EC用・卸用など）,区分ごとに引当可否を持つ,MVP,logizard-zero;cloud-thomas;logiless(有料),seen,LZ:S2;CT:S3;LL:S53
 B-06,B,棚移動,ハンディで棚から棚へ移す。作業中の在庫は動かせない,MVP,logizard-zero;logiless;air-logi;cooola,seen,LZ:S5;LL:S33;AL:S5;CO:S2
-B-07,B,出荷を止めない棚卸,棚単位で少しずつ実施し差異を確定する,MVP,logizard-zero;air-logi,seen,LZ:S15;AL:S20
-B-08,B,棚卸差異の承認,差異に理由を付け管理者が承認してから在庫を直す,next,なし（5製品とも手順の記載なし）,unknown,AL:S20
+B-07,B,出荷を止めない棚卸,棚単位で順次数え、棚を読んだ時点の帳簿数を基準に数え中の出庫を補正する。数え中の棚は新しい物理引当と格納だけ止める（L3：受入基準 ST-01〜05）,MVP,logizard-zero;air-logi,seen,LZ:S15;AL:S20;SM:N5
+B-08,B,棚卸差異の承認,差異はしきい値以下なら自動反映、超えたら別の作業者が再カウントし、残れば管理者が承認。確定は上書きでなく差分の調整（L3：ST-06〜11）,MVP,なし（7製品とも承認段階は公開情報で確認できず。CO・CIは差異リストと確定が別機能）,unknown（他社）,LK:S29;LL:S35;CO:S2;CI:S34
 B-09,B,セット品（構成品へ展開して引当）,セット商品を構成品に展開して引当・ピッキングする,MVP,logizard-zero;cloud-thomas;logiless;air-logi;cooola,seen,LZ:S2;CT:S5;LL:S40;AL:S2;CO:S2
 B-10,B,セット組（事前に組んで保管）,セット組指示と完成登録、バラし,next,logizard-zero;cloud-thomas;air-logi;cooola,seen,LZ:S2;CT:S3;AL:S2;CO:S2
 B-11,B,同梱物ルール,購入回数・商品・金額・配送方法などの条件で同梱物を自動で付ける,MVP,logizard-zero;logiless;air-logi;cooola;cloud-thomas,seen,LZ:S9;LL:S8;AL:S11;CO:S2;CT:S3
 B-12,B,子品番（モール別品番の統合）,モールごとの品番を1つの在庫にまとめる,MVP,cloud-thomas;logiless(商品対応表),seen,CT:S3;LL:S17
-B-13,B,複数倉庫,倉庫ごとの在庫と倉庫間移動,next,logizard-zero;cloud-thomas;logiless;air-logi;cooola,seen,LZ:S2;CT:S5;LL:S36;AL:S43;CO:S4
+B-13,B,複数倉庫,倉庫ごとの在庫。倉庫間移動は下書き→出庫待ち→移動中→入庫済で、移動中はどちらでも引当不可（L3：MW-01〜08）,MVP（データ構造）／next（画面）,logizard-zero(倉庫追加オプション);cloud-thomas(Pro);logiless;air-logi(Pro);cooola;ci-himalayas;logikura(Premium 2拠点),seen,LZ:S7;CT:S7;LL:S36;AL:S43;CO:S4;CI:S34;LK:S30
 B-14,B,発注点・在庫下限の通知,下限を切った商品を通知する,next,logiless;air-logi;cooola,seen,LL:S40;AL:S2;CO:S21
 B-15,B,在庫操作ログ,すべての在庫増減を理由・作業者付きで記録する,MVP,logiless;cloud-thomas,seen,LL:S3;CT:S3
+B-16,B,倉庫間移動の伝票,移動伝票を下書き→出庫待ち（ここで引当）→移動中→入庫済で管理し、差異は承認制。移動元の出庫確定前は移動先で入庫できない,MVP（データ構造）／next（画面）,logizard-zero(倉庫追加);air-logi(Pro);logikura(出荷予定＋入荷予定の2伝票);ci-himalayas(移送予定),seen,LZ:S7;AL:S43;LK:S30;CI:S34;SM:N3
+B-17,B,出荷元の振り分け表,都道府県→倉庫の優先順、温度帯ごとの倉庫、不足時の動き（次の倉庫へ／分けて出す／揃うまで待つ）を荷主ごとに持ち、論理引当の前に出荷元を決める,MVP（データ構造）／later（自動振り分けの画面）,cloud-thomas(Pro);air-logi(Pro);logiless(企画広告の事例),seen,CT:S7;AL:S43;SM:N1
+B-18,B,棚卸の設定（しきい値・再カウント・荷主報告）,荷主×倉庫ごとに自動反映のしきい値、再カウントを別の作業者に限るか、荷主へ差異を報告するかを決める,MVP,なし（7製品とも公開情報で確認できず）,unknown,SM:N5
+B-19,B,移動中在庫の扱い,移動中は移動先倉庫の「移動中」棚に置き引当不可。販売チャネルへ送る在庫に含めないのが既定（荷主設定で変更可）,MVP（データ構造）,air-logi(Pro：移動途中の数量を管理。チャネルへの扱いは不明),seen（含めるかは7製品とも unknown）,AL:S43
 C-01,C,受注（出荷指示）のAPI取込,OMS・カートから出荷指示を自動で取り込む,MVP,logizard-zero;cloud-thomas;logiless;air-logi;cooola(一部),seen,LZ:S13;CT:S5;LL:S8;AL:S6;CO:S3
 C-02,C,受注のCSV取込（列の対応付け）,取引先の書式のままCSVで取り込む,MVP,logizard-zero;cloud-thomas;air-logi;cooola;logiless,seen,LZ:S4;CT:S3;AL:S22;CO:S4;LL:S8
 C-03,C,二重取込の防止,同じ注文番号の再取込を検知し上書きか拒否を選ぶ,MVP,なし（5製品とも記載なし）,unknown,
@@ -55,15 +59,20 @@ C-23,C,個口数・箱サイズの変更,検品時に個口数と箱サイズを
 C-24,C,納品書・ピッキングリストの帳票,標準帳票を出す,MVP,logizard-zero;cloud-thomas;logiless;air-logi;cooola,seen,LZ:S2;CT:S3;LL:S8;AL:S27;CO:S2
 C-25,C,利用者が自分で変えられる帳票,項目・並び・文字サイズを利用者が編集する,MVP,cloud-thomas(納品書テンプレート);logiless(項目・文字サイズ),seen,CT:S3;LL:S2;LZ:S7;AL:S41
 C-26,C,一体型伝票（送り状＋納品書＋払込票）,1枚にまとめて印刷する,later,logizard-zero;cloud-thomas;air-logi;cooola,seen,LZ:S21;CT:S3;AL:S27;CO:S11
-C-27,C,送り状の発行（CSV方式）,配送会社の発行ソフト用CSVを出し、送り状番号を取り込む,MVP,logizard-zero;cloud-thomas;logiless;cooola,seen,LZ:S20;CT:S3;LL:S26;CO:S2
-C-28,C,送り状の発行（配送会社API）,WMSから直接送り状番号を取得し印刷する,MVP,logizard-zero(佐川);logiless(ヤマト・佐川);air-logi,seen,LZ:S20;LL:S58;AL:S27
+C-27,C,送り状の発行（CSV方式）,5社（ヤマト・佐川・日本郵便・福山・西濃）の発行ソフト用CSVを出し、送り状番号CSVを取り込む。列の指定と配送会社ごとの正規化ルールを持つ（L3：MVP初日の方式）,MVP,logizard-zero;cloud-thomas;logiless;cooola;logikura,seen,LZ:S20;CT:S3;LL:S26;CO:S2;LK:S22;CA:S20;CA:S21
+C-28,C,送り状の発行（配送会社API）,WMSから直接送り状番号を取得し印刷する。対応順はヤマト（B2クラウドAPI）→佐川→日本郵便。申請中・停止中はCSV方式に自動で落とす（L3）,MVP,logizard-zero(佐川);logiless(佐川。ヤマトは出典で食い違い);air-logi,seen,LZ:S20;LL:S58;AL:S27;CA:S2;CA:S7;CA:S14;CA:S16
 C-29,C,送り状の後発行,検品完了時に送り状を発行する,MVP,air-logi;logiless(Plus);logizard-zero(スマートCat),seen,AL:S19;LL:S4;LZ:S21
 C-30,C,送り状発行失敗のやり直し,住所不備・API失敗を一覧にし、直して再発行する,MVP,cloud-thomas(住所エラーを修正して戻す),seen（CTの一部のみ）,CT:S5
 C-31,C,出荷確定,送り状読取または検品完了で出荷済みにする,MVP,logizard-zero;logiless;air-logi;cooola;cloud-thomas,seen,LZ:S13;LL:S26;AL:S5;CO:S2;CT:S3
 C-32,C,出荷実績の戻し（送り状番号・配送会社・出荷日）,OMS・カートへ出荷実績を送る,MVP,logizard-zero;cloud-thomas;logiless;air-logi;cooola,seen,LZ:S13;CT:S5;LL:S59;AL:S6;CO:S2
-C-33,C,出荷実績送信の失敗表示と再送,失敗を一覧に出し、自動再送と手動再送を持つ,MVP,logiless(手動再送);air-logi(Pro),seen,LL:S63;AL:S43
+C-33,C,出荷実績送信の失敗表示と再送,失敗を種類（一時的・認証切れ・データ不備）で分け、一時的な失敗は自動再送。回数・次の予定時刻を画面に出す（L3）,MVP,logiless(手動の再連携のみ);logikura(ログから手動リトライ);air-logi(Pro),seen,LL:S63;IS:I24;IS:I29;IS:I32;AL:S43
 C-34,C,出荷完了メール,送り状番号入りの出荷完了メールを購入者に送る,next,cloud-thomas;logiless,seen,CT:S3;LL:S27
 C-35,C,個人情報の伏せ字化,出荷後一定日数で住所・電話などを伏せる,MVP,air-logi;logizard-zero,seen,AL:S30;LZ:S2
+C-36,C,配送会社契約の管理,荷主または3PL自身の配送会社契約（契約の識別子、発行方式、認証情報への参照、状態：申請中／審査中／テスト中／本番／停止）を持つ。認証情報の値は画面に出さない,MVP,cloud-thomas(ショップ単位の各社コード),seen,CT:S3;CA:S4
+C-37,C,配送会社CSVの正規化ルール,番号の末尾桁の除去、先頭記号の除去、大文字化などを配送会社ごとに設定し、取込前に自動で直す。出力列は固定にしない,MVP,なし（LK は利用者が手で置換）,seen（LKの手作業の記載）,CA:S20;CA:S21;LK:S23
+C-38,C,API発行からCSV方式への自動切替,配送会社契約が申請中・停止中、または配送会社側が長期停止したら、荷主単位でCSV方式に落として出荷を止めない,MVP,なし（公開情報で確認できず）,unknown,CA:S19
+C-39,C,出荷実績の遅延検知,出荷確定から既定時間を過ぎても相手側で出荷済みにならない注文を「遅延」として一覧に出す,MVP,なし（公開情報で確認できず）,unknown,IS:I18;IS:I26
+C-40,C,入金待ち中の論理引当と自動解除,入金待ち・確認待ちの受注でも数量（論理）だけ確保し、棚・ロットは作業開始まで決めない。一定日数で自動解除できる,next,logiless,seen,LL:S28;FG:LL1
 D-01,D,OMS連携（ネクストエンジン等）,OMSから受注を受け、在庫・出荷実績を返す,MVP,logizard-zero;cloud-thomas;air-logi;cooola,seen,LZ:S22;CT:S4;AL:S6;CO:S3
 D-02,D,Shopify直接連携,Shopifyと受注・在庫・出荷実績をやり取りする,next,logiless;logizard-zero(ZERO-LINK);cooola,seen,LL:S12;LZ:S13;CO:S3
 D-03,D,モール直接連携（楽天・Amazon・Yahoo!）,モールと直接つなぐ,later,logiless;cooola(経路不明),seen（COの経路は unknown）,LL:S12;CO:S3
@@ -71,10 +80,13 @@ D-04,D,在庫送信の頻度設定と差分・全量送信,差分送信に加え
 D-05,D,在庫の調整（予備在庫・割当率）,チャネルに送る在庫数を調整する,next,logiless,seen,LL:S9;LL:S17
 D-06,D,在庫差異の検知（相手側在庫との突き合わせ）,OMS・カート側の在庫と比べて差異を出す,MVP,cloud-thomas(ネクストエンジン在庫比較);air-logi(在庫CSV比較),seen,CT:S3;AL:S20
 E-01,E,返品受付（元の出荷に結び付け）,納品書・送り状のバーコードか出荷検索で元の出荷を特定する,MVP,logizard-zero;cloud-thomas;logiless;air-logi;cooola,seen,LZ:S7;CT:S3;LL:S29;AL:S5;CO:S4
-E-02,E,返品の良品・不良品の判定と戻す棚,判定に応じて引当可能棚か保留棚に戻す,MVP,logiless(返品先ロケーション),seen（他4製品は unknown）,LL:S29
-E-03,E,荷主の承認と返金・再出荷の選択,荷主が返品を承認し、返金か再出荷を選ぶ,next,logiless,seen,LL:S29;LL:S42
-E-04,E,返品実績の戻し,返品実績をOMSへ返す,next,air-logi,seen,AL:S6
-E-05,E,返品理由コード,理由を選択式で記録し集計する,next,なし（5製品とも記載なし）,unknown,
+E-02,E,返品の良品・不良品の判定と戻す棚,明細ごとに良品／不良品／保留を判定し、良品だけ引当可能の棚へ。不良品は引当不可の棚で保留（L3：RT-02・03）,MVP,logiless(返品先ロケーション);logizard-zero(品質区分。返品時の選択画面は未確認);logikura(引当禁止の拠点・保管場所で代用),seen（LZ の返品時の振り分けは inferred）,LL:S29;LZ:S7;RR:R2
+E-03,E,荷主の承認と返金・再出荷の選択,荷主が返金／再出荷（交換）／対応なしを選ぶ。再出荷は元の受注を複製して通常の引当へ（L3：RT-09・10）,MVP,logiless,seen,LL:S29;LL:S42
+E-04,E,返品実績の戻し,良品数と不良品数を分けて返品実績をOMSへ返す。テナント全体の連携は止めず、返品伝票の単位で在庫加算する（L3：RT-11・12）,MVP,air-logi,seen,AL:S6;RR:R1;LK:S35
+E-05,E,返品理由コード,荷主ごとの理由コード（大区分：顧客都合／商品都合／物流都合／受取不可、初期判定つき）を選択式で記録し集計する（L3）,MVP,logizard-zero;air-logi（いずれもループ2の出典。ループ3では再確認できず）,seen（L2）,LZ:S50;AL:S68;RR:R4
+E-06,E,返品予定の取込,OMS・返品受付サービス・荷主画面から返品予定（元の受注、商品、数、理由、希望の対応）を受け、到着を待つ。二重取込は相手側の返品番号で弾く,MVP,なし（外部の返品受付サービスがLLのデータを参照する例はある）,seen（例のみ）,RR:R3
+E-07,E,出荷後の取消要求から返品予定を作る,出荷確定後に届いた取消要求を「返品予定（理由：出荷後の取消）」として自動で作る,MVP,なし,unknown,
+E-08,E,返品の送信前取消・送信後訂正,OMSへ送る前は取消・訂正でき、送った後は打ち消しの実績を送って訂正する（LLの「承認後は取消不可」を改める）,MVP,なし（LLは承認後の取消不可）,seen（LL）,LL:S29
 F-01,F,ハンディ（専用端末）,専用ハンディターミナルで作業する,MVP,logizard-zero;cooola;logiless;air-logi,seen,LZ:S7;CO:S4;LL:S33;AL:S5
 F-02,F,スマホ＋外付けスキャナ,スマホとBluetoothスキャナで作業する,MVP,cloud-thomas;air-logi;logiless,seen,CT:S1;AL:S5;LL:S5
 F-03,F,スマホのカメラ読取,外付けスキャナなしでカメラで読む,MVP,なし（LOGILESSは不可と明記）,seen（LLの不可）,LL:S5
@@ -92,9 +104,13 @@ G-04,G,一覧の表示項目の変更,一覧の列を利用者が選び保存す
 G-05,G,集計・ダッシュボード,入出荷件数・点数を期間別に集計する,MVP,logizard-zero(AI在庫分析);cooola(BI有料),seen,LZ:S42;CO:S2;LZ:S28
 G-06,G,CSV出力の項目設定,出力する項目と順序を選ぶ,MVP,cloud-thomas;logiless,seen,CT:S3;LL:S8
 G-07,G,権限・操作ログ,役割ごとの権限と全操作の記録,MVP,logizard-zero;logiless;cloud-thomas,seen,LZ:S2;LL:S51;CT:S3
-G-08,G,多要素認証・接続元IP制限,ログインを守る,MVP,logizard-zero,seen,LZ:S2
+G-08,G,多要素認証・接続元IP制限,多要素認証（必須にできる）、接続元IP制限、異常ログインの通知,MVP,logizard-zero;logiless(2要素認証は必須),seen,LZ:S2;SX:X2;SX:X5
 G-09,G,荷主への請求データ,保管料・作業料を荷主別に集計する,next,logiless(Plus);cooola,seen,LL:S4;CO:S2
-H-01,H,公開価格,料金ページに金額を出す,MVP,cloud-thomas;logiless;air-logi,seen,CT:S5;LL:S6;AL:S46
+G-10,G,稼働率目標・計画メンテ・復旧目標の公開,稼働率目標、計画メンテの時間帯、RPO（どの時点まで戻せるか）・RTO（復旧までの時間）、データの保管国、バックアップ周期を1ページで公開する,MVP,ci-himalayas(SLOとして公開),seen,CI:S12;SX:X8
+G-11,G,障害の状態ページ,障害の開始・影響範囲・復旧を時系列で公開し、過去分を残す,next,なし（7製品とも記載なし）,unknown,SX:X15
+G-12,G,荷主ごとの出荷件数とWMS料の按分,3PLが荷主へ請求するために、荷主ごとの月次出荷件数と、その件数で按分したWMS料を出す,next,なし（公開情報で確認できず）,unknown,PS:R1;LZ:S29
+H-01,H,公開価格,料金ページに金額を出す。軸は拠点ごとの基本料＋3PL全体で合算した出荷件数の段階従量＋荷主数の小さな定額、ユーザー・端末は無制限（L3のたたき台）,MVP,cloud-thomas;logiless;air-logi(下限のみ);logikura,seen,CT:S5;LL:S6;AL:S46;LK:S2;PS:R1
 H-02,H,無料試用,一定期間無料で試せる,MVP,logiless;air-logi;cloud-thomas,seen,LL:S6;AL:S8;CT:S5
 H-03,H,荷主画面の共有,荷主が在庫・進捗を同じシステムで見る,MVP,cloud-thomas;logiless;air-logi;logizard-zero,seen,CT:S2;LL:S1;AL:S2;LZ:S1
 H-04,H,多言語の作業画面,作業者ごとに言語を切り替える,later,logizard-zero;cooola;air-logi,seen,LZ:S7;CO:S4;AL:S37
+H-05,H,3PL全体の合算件数での段階従量,出荷件数の段階単価を荷主ごとにやり直さず、テナント全体で合算して下げる,MVP,なし（LLは荷主ごとに段階が戻る。CTは台数課金）,seen（LL・CTの形）,LL:S6;CT:S5
