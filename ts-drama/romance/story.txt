@@ -478,7 +478,7 @@ talk("恋"); // NG 説明書に載っていない話題
 ```
 + package.json は持ち物の一覧。動かす時に要る物は dependencies、作る時だけ要る物は devDependencies に書く。例の pendant は架空の部品。
 + 版は「大.中.小」。左端が変わったら、互換性がないかもしれない。^2.3.1 は 2.3.1 以上 3.0.0 未満を許す。
-+ package-lock.json は、実際に入った版の控え。捨てずに共有し、npm ci で控えどおりに入れ直す。
++ package-lock.json は、実際に入った版の控え。捨てずに共有し、npm ci（npm は部品の管理係、ci は控えの版をそのまま入れる命令）で入れ直す。
 = dependencies | 「で、ペンダント（dependency）がないと生きられない」 | 動かす時に頼る部品
 = devDependencies | 「デビュー（dev）前の支度だけ」 | 開発時だけ使う部品
 = lock | 「ロック（lock）は南京錠。変わらぬ版を誓う」 | 実際に入った版の記録

@@ -1,4 +1,5 @@
 // story.txt を読み、コード例を検証して index.html を作る。 使い方: node build.mjs [作品のフォルダ]
+import { annotate } from "./notes.mjs";
 import fs from "node:fs"; import path from "node:path"; import os from "node:os";
 import { execFile } from "node:child_process";
 const run = (cmd, args, cwd) => new Promise((ok) => execFile(cmd, args, { cwd, encoding: "utf8" }, (err, stdout, stderr) => ok({ stdout, stderr })));
@@ -47,15 +48,17 @@ const check = async (ep, n) => {
   }
   fs.rmSync(dir, { recursive: true });
 };
+eps.forEach((ep) => annotate(ep.code)); // 注の漏れは、時間のかかる型の検証より先に調べる
 const queue = [...eps.entries()];
 await Promise.all(Array.from({ length: Math.min(4, os.availableParallelism()) }, async () => { for (let q; (q = queue.shift()); ) await check(q[1], q[0]); }));
 if (bad) { console.error(bad + "件の不一致"); process.exit(1); }
 // --- 組み立て
 const h = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const paint = (l) => { const x = h(l); return /\/\/ NG/.test(l) ? `<mark>${x}</mark>` : x.replace(/(\/\/ .*)$/, "<i>$1</i>"); };
+const codeHtml = (c) => { const notes = annotate(c); return c.lines.map((l, i) => `<span class="line">${paint(l) || " "}</span>${notes[i].map(([a, b]) => `<span class="note"><b>${h(a)}</b>${h(b)}</span>`).join("")}`).join(""); };
 const article = (ep, n) => `<article id="ep-${n + 1}"><header><p>第${n + 1}話　${h(ep.room)}</p><h2>${h(ep.title)}</h2><p>学ぶこと：${h(ep.chap)}</p></header>
 <div class="scene">${ep.scene.map(([w, t]) => w ? `<p class="say${w === me ? " me" : ""}"><b>${w}</b><span>${h(t)}</span></p>` : `<p class="act">${h(t)}</p>`).join("")}</div>
-<div class="study"><section><h3>種明かし</h3><pre tabindex="0"><code>${ep.code.lines.map(paint).join("\n")}</code></pre><ul>${ep.notes.map((t) => `<li>${h(t)}</li>`).join("")}</ul></section>
+<div class="study"><section><h3>種明かし<button type="button" class="notes-toggle" aria-pressed="true">注を隠す</button></h3><pre tabindex="0"><code>${codeHtml(ep.code)}</code></pre><ul>${ep.notes.map((t) => `<li>${h(t)}</li>`).join("")}</ul></section>
 <section><h3>ダジャレ帳</h3><dl>${ep.puns.map(([a, b, c]) => `<div><dt>${h(a)}</dt><dd><strong>${h(b)}</strong>${h(c)}</dd></div>`).join("")}</dl>
 <details><summary>思い出しクイズ：${h(ep.quiz[0])}</summary><p>${h(ep.quiz[1])}</p></details></section></div></article>`;
 const cards = eps.flatMap((ep, n) => ep.puns.map(([a, b, c]) => `<li><button type="button" aria-expanded="false"><strong>${h(b.replace(/（[^）]*）/g, ""))}</strong><span>${h(a)}<small>${h(c)}（第${n + 1}話）</small></span></button></li>`));

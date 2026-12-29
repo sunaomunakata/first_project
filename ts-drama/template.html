@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <title>型時雨の幽霊客</title>
-<meta name="claude:search" content="TypeScriptの基礎を、老舗旅館を舞台にした全16話の謎解きドラマで学ぶ読み物。各話に芝居、コード例、解説、用語を覚えるダジャレ、クイズがあり、最後に用語当ての札めくりがある。白地に黒とグレーの落ち着いた見た目。TypeScript入門、暗記帳。">
+<meta name="claude:search" content="TypeScriptの基礎を、老舗旅館を舞台にした全16話の謎解きドラマで学ぶ読み物。各話に芝居、注付きのコード例、解説、用語を覚えるダジャレ、クイズがあり、最後に用語当ての札めくりがある。白地に黒とグレーの落ち着いた見た目。TypeScript入門、暗記帳。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -28,6 +28,10 @@ article header p{margin:0;color:#595959}
 .study{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:44px}
 pre{background:#f4f4f4;padding:18px;margin:0 0 18px;overflow-x:auto;font:14px/1.75 Consolas,Menlo,"Noto Sans JP",monospace}
 pre i{color:#666;font-style:normal}mark{background:#1a1a1a;color:#fff;padding:2px 4px}
+.line{display:block;width:max-content;min-width:100%}.note{display:block;white-space:normal;font:13px/1.6 "Noto Sans JP",sans-serif;color:#555;border-left:2px solid #999;padding:1px 0 1px 10px;margin-left:14px}.line+.note{margin-top:2px}.note+.line{margin-top:10px}
+.note b{color:#1a1a1a;margin-right:10px}.no-notes .note{display:none}.no-notes .note+.line{margin-top:0}
+.notes-toggle{float:right;background:#fff;color:#1a1a1a;border:1px solid #777;padding:4px 14px;font-size:14px;margin:-8px 0 8px}
+pre{clear:both}
 ul{padding-left:1.2em;margin:0}li{margin-bottom:8px}
 dl{margin:0}dl div{border-top:1px solid #ccc;padding:10px 0}dt{font-weight:700}dd{margin:0;font-size:15px;color:#595959}
 dd strong{display:block;color:#1a1a1a;font:600 18px/1.6 "Shippori Mincho",serif}
@@ -44,7 +48,7 @@ footer{padding-block:32px;font-size:14px;color:#595959}footer a{color:#1a1a1a}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <div class="wrap top"><h1>型時雨の幽霊客</h1>
-<p>宿帳に現れた「undefined様」と、12億円の請求書。老舗旅館の謎を追ううちに、TypeScript の基礎が身につく全16話。各話は、芝居、種明かし、ダジャレ帳、クイズの順。黒く塗ったコードの行は、エラーになる行です。</p>
+<p>宿帳に現れた「undefined様」と、12億円の請求書。老舗旅館の謎を追ううちに、TypeScript の基礎が身につく全16話。各話は、芝居、種明かし、ダジャレ帳、クイズの順。黒く塗ったコードの行は、エラーになる行です。命令と記号には、その話で最初に出た所の下に注を付けました。注のない英単語は、作者が自由に付けた名前か、すでに注を付けたものです。</p>
 <svg class="roof" viewBox="0 0 1000 130" role="img" aria-label="旅館の屋根。下の各部屋が各話に対応する"><path d="M0 130Q130 112 210 34H790Q870 112 1000 130Z" fill="#1a1a1a"/><path d="M196 34H804L790 16H210Z" fill="#555"/><g stroke="#4a4a4a" stroke-width="2" fill="none"><path d="M270 36Q230 96 150 128M350 36Q325 96 275 128M430 36Q418 96 395 128M570 36Q582 96 605 128M650 36Q675 96 725 128M730 36Q770 96 850 128"/></g><rect x="425" y="54" width="150" height="50" fill="#fff"/><text x="500" y="88" text-anchor="middle" font-family="Shippori Mincho,serif" font-weight="800" font-size="30" fill="#1a1a1a">型時雨</text></svg>
 <nav class="rooms" aria-label="各話へ">{{rooms}}</nav>
 <div class="cast"><p><b>真白</b>新人の番頭。あなたの分身。</p><p><b>型代</b>女将。型の点検役（コンパイラ）。開店前、つまり実行する前にしか見張れない。</p><p><b>縁二</b>若旦那。口癖は「何でもええに〜」。any の化身。</p><p><b>約蔵</b>板長。料理の前に約束を出す。Promise の化身。</p><p><b>安納運</b>覆面の客。確かめるまで正体不明。unknown の化身。</p></div></div>
@@ -56,4 +60,6 @@ const cards=[...document.querySelectorAll('.cards button')],all=document.getElem
 const set=(b,v)=>b.setAttribute('aria-expanded',v);
 cards.forEach(b=>b.addEventListener('click',()=>set(b,b.getAttribute('aria-expanded')!=='true')));
 all.addEventListener('click',()=>{const v=all.getAttribute('aria-pressed')!=='true';all.setAttribute('aria-pressed',v);all.textContent=v?'すべて伏せる':'すべてめくる';cards.forEach(b=>set(b,v))});
+const toggles=[...document.querySelectorAll('.notes-toggle')];
+toggles.forEach(b=>b.addEventListener('click',()=>{const y=b.getBoundingClientRect().top,hidden=document.body.classList.toggle('no-notes');toggles.forEach(t=>{t.textContent=hidden?'注を表示':'注を隠す';t.setAttribute('aria-pressed',!hidden)});scrollBy({top:b.getBoundingClientRect().top-y,behavior:'instant'})}));
 }</script></body></html>

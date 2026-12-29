@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <title>型思い</title>
-<meta name="claude:search" content="TypeScriptの基礎を、会社を舞台にした全16話の恋愛コメディで学ぶ読み物。物語はチャット画面のやりとりで進み、各話にコード例、解説、用語を覚えるダジャレ、クイズがある。最後に用語当ての札めくりがある。白地に黒とグレー。TypeScript入門、暗記帳。">
+<meta name="claude:search" content="TypeScriptの基礎を、会社を舞台にした全16話の恋愛コメディで学ぶ読み物。物語はチャット画面のやりとりで進み、各話に注付きのコード例、解説、用語を覚えるダジャレ、クイズがある。最後に用語当ての札めくりがある。白地に黒とグレー。TypeScript入門、暗記帳。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;900&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -33,6 +33,10 @@ article header p{margin:0;color:#595959}
 .study{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:44px}
 pre{background:#f4f4f4;padding:18px;margin:0 0 18px;overflow-x:auto;font:14px/1.75 Consolas,Menlo,"Noto Sans JP",monospace}
 pre i{color:#666;font-style:normal}mark{background:#1a1a1a;color:#fff;padding:2px 4px}
+.line{display:block;width:max-content;min-width:100%}.note{display:block;white-space:normal;font:13px/1.6 "Noto Sans JP",sans-serif;color:#555;border-left:2px solid #999;padding:1px 0 1px 10px;margin-left:14px}.line+.note{margin-top:2px}.note+.line{margin-top:10px}
+.note b{color:#1a1a1a;margin-right:10px}.no-notes .note{display:none}.no-notes .note+.line{margin-top:0}
+.notes-toggle{float:right;background:#fff;color:#1a1a1a;border:1px solid #777;padding:4px 14px;font-size:14px;margin:-8px 0 8px}
+pre{clear:both}
 ul{padding-left:1.2em;margin:0}li{margin-bottom:8px}
 dl{margin:0}dl div{border-top:1px solid #ccc;padding:10px 0}dt{font-weight:700}dd{margin:0;font-size:15px;color:#595959}
 dd strong{display:block;color:#1a1a1a;font:500 18px/1.6 "Zen Maru Gothic",sans-serif}
@@ -49,7 +53,7 @@ footer{padding-block:32px;font-size:14px;color:#595959}footer a{color:#1a1a1a}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <div class="wrap top"><div class="intro"><div><h1>型思い</h1>
-<p>「今夜 "7" + 1 時に」。返ってきたのは「71時は、来ません」。言葉の種類に厳しすぎる男に恋をした会社員の、不器用な16話。恋の行き違いを追ううちに、TypeScript の基礎が身につきます。黒く塗ったコードの行は、エラーになる行です。</p>
+<p>「今夜 "7" + 1 時に」。返ってきたのは「71時は、来ません」。言葉の種類に厳しすぎる男に恋をした会社員の、不器用な16話。恋の行き違いを追ううちに、TypeScript の基礎が身につきます。黒く塗ったコードの行は、エラーになる行です。命令と記号には、その話で最初に出た所の下に注を付けました。注のない英単語は、作者が自由に付けた名前か、すでに注を付けたものです。</p>
 <div class="cast"><p><b>片山ひとえ</b>総務部。一途。あなたの分身。</p><p><b>堅井誠</b>開発部。型に厳しい。TypeScript のような男。</p><p><b>ユニ</b>親友。場合分けの達人。</p><p><b>江仁井</b>同僚。「誰でも縁いいよ〜」。any の化身。</p></div></div>
 <div class="phone" role="img" aria-label="ひとえと堅井のチャット画面。今夜7+1時の誘いに、71時は来ませんと返事"><b>堅井 誠</b><p class="me">今夜 "7" + 1 時で<br>お願いします！</p><p>71時は、来ません。</p><p class="me">えっ</p><p>"7" は文字です。</p><p class="me">（好き）</p><small>最後の1件は未送信</small></div></div>
 <nav class="rooms" aria-label="各話へ">{{rooms}}</nav></div>
@@ -61,4 +65,6 @@ const cards=[...document.querySelectorAll('.cards button')],all=document.getElem
 const set=(b,v)=>b.setAttribute('aria-expanded',v);
 cards.forEach(b=>b.addEventListener('click',()=>set(b,b.getAttribute('aria-expanded')!=='true')));
 all.addEventListener('click',()=>{const v=all.getAttribute('aria-pressed')!=='true';all.setAttribute('aria-pressed',v);all.textContent=v?'すべて伏せる':'すべてめくる';cards.forEach(b=>set(b,v))});
+const toggles=[...document.querySelectorAll('.notes-toggle')];
+toggles.forEach(b=>b.addEventListener('click',()=>{const y=b.getBoundingClientRect().top,hidden=document.body.classList.toggle('no-notes');toggles.forEach(t=>{t.textContent=hidden?'注を表示':'注を隠す';t.setAttribute('aria-pressed',!hidden)});scrollBy({top:b.getBoundingClientRect().top-y,behavior:'instant'})}));
 }</script></body></html>
