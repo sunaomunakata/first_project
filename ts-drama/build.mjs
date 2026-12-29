@@ -1,14 +1,17 @@
-// story.txt を読み、コード例を検証して index.html を作る。 使い方: node build.mjs
+// story.txt を読み、コード例を検証して index.html を作る。 使い方: node build.mjs [作品のフォルダ]
 import fs from "node:fs"; import path from "node:path"; import os from "node:os";
-import { execFileSync, spawnSync } from "node:child_process";
-const here = import.meta.dirname, eps = [];
+import { execFile } from "node:child_process";
+const run = (cmd, args, cwd) => new Promise((ok) => execFile(cmd, args, { cwd, encoding: "utf8" }, (err, stdout, stderr) => ok({ stdout, stderr })));
+const here = path.resolve(process.argv[2] ?? import.meta.dirname), eps = [];
+let me = ""; // 「! 名前」で指定した人の台詞は右側に出す
 let e, code;
 for (const l of fs.readFileSync(here + "/story.txt", "utf8").split("\n")) {
   if (code) { if (l === "```") { e.code = code; code = null; } else code.lines.push(l); continue; }
   if (l.startsWith("```")) { code = { lang: l.slice(3), lines: [] }; continue; }
   if (!l.trim()) continue;
   const cut = (n) => { const p = l.slice(2).split(" | "); return n && p.length > n ? [...p.slice(0, n - 1), p.slice(n - 1).join(" | ")] : p; };
-  if (l.startsWith("# ")) { const [title, chap, room] = cut(3); eps.push(e = { title, chap, room, scene: [], notes: [], puns: [], quiz: null }); }
+  if (l.startsWith("! ")) me = l.slice(2);
+  else if (l.startsWith("# ")) { const [title, chap, room] = cut(3); eps.push(e = { title, chap, room, scene: [], notes: [], puns: [], quiz: null }); }
   else if (l.startsWith("+ ")) e.notes.push(l.slice(2));
   else if (l.startsWith("= ")) e.puns.push(cut(3));
   else if (l.startsWith("? ")) { const s = l.slice(2), i = s.indexOf(" | "); e.quiz = [s.slice(0, i), s.slice(i + 3)]; }
@@ -17,7 +20,7 @@ for (const l of fs.readFileSync(here + "/story.txt", "utf8").split("\n")) {
 }
 // --- 検証: NG の行だけがエラーになるか、→ の出力が合うか
 let bad = 0;
-eps.forEach((ep, n) => {
+const check = async (ep, n) => {
   const { lang, lines } = ep.code, src = lines.join("\n");
   if (lang === "json") { JSON.parse(src); return; }
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "drama-")), files = [];
@@ -25,7 +28,7 @@ eps.forEach((ep, n) => {
   else files.push(["main." + lang, src + "\nexport {};"]);
   for (const [f, s] of files) fs.writeFileSync(path.join(dir, f), s);
   if (lang === "tsx") fs.writeFileSync(dir + "/jsx.d.ts", "declare namespace JSX { interface Element {} interface IntrinsicElements { [k: string]: any } }");
-  const r = spawnSync("tsc", ["--strict", "--target", "es2022", "--module", "esnext", "--moduleResolution", "bundler", "--lib", "es2022,dom", "--jsx", "preserve", "--outDir", "out", "--pretty", "false", ...fs.readdirSync(dir)], { cwd: dir, encoding: "utf8" });
+  const r = await run("tsc", ["--strict", "--target", "es2022", "--module", "esnext", "--moduleResolution", "bundler", "--lib", "es2023,dom", "--jsx", "preserve", "--outDir", "out", "--pretty", "false", ...fs.readdirSync(dir)], dir);
   const got = [...r.stdout.matchAll(/^(\S+?)\((\d+),/gm)].map((m) => m[1] + ":" + m[2]);
   const want = files.flatMap(([f, s]) => s.split("\n").flatMap((l, i) => /\/\/ NG/.test(l) ? [f + ":" + (i + 1)] : []));
   if ([...new Set(got)].sort().join() !== want.sort().join()) { bad++; console.log(`第${n + 1}話 型: 期待 ${want} / 実際\n${r.stdout}`); }
@@ -36,17 +39,22 @@ eps.forEach((ep, n) => {
     for (const f of fs.readdirSync(dir + "/out")) { const q = dir + "/out/" + f; fs.writeFileSync(q, fs.readFileSync(q, "utf8").split("\n").filter((l) => !/\/\/ NG|実行すると落ちる/.test(l)).join("\n").replace(/from "(\.\/\w+)"/g, 'from "$1.js"')); }
     fs.writeFileSync(dir + "/out/package.json", '{"type":"module"}');
     fs.writeFileSync(dir + "/out/pre.mjs", "const o=console.log;console.log=(...a)=>o(...a.map(x=>Array.isArray(x)?JSON.stringify(x):x))");
-    const out = execFileSync("node", ["--import", "./pre.mjs", main], { cwd: dir + "/out", encoding: "utf8" }).trim().split("\n");
+    const ran = await run("node", ["--import", "./pre.mjs", main], dir + "/out");
+    if (ran.stderr) { bad++; console.log(ran.stderr); }
+    const out = ran.stdout.trim().split("\n");
     if (out.toSorted().join("|") !== exp.toSorted().join("|")) { bad++; console.log(`第${n + 1}話 出力: 期待`, exp, "実際", out); }
     if (n === 9) console.log("第10話の実行順:", out.join(" / "));
   }
-});
+  fs.rmSync(dir, { recursive: true });
+};
+const queue = [...eps.entries()];
+await Promise.all(Array.from({ length: Math.min(4, os.availableParallelism()) }, async () => { for (let q; (q = queue.shift()); ) await check(q[1], q[0]); }));
 if (bad) { console.error(bad + "件の不一致"); process.exit(1); }
 // --- 組み立て
 const h = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const paint = (l) => { const x = h(l); return /\/\/ NG/.test(l) ? `<mark>${x}</mark>` : x.replace(/(\/\/ .*)$/, "<i>$1</i>"); };
 const article = (ep, n) => `<article id="ep-${n + 1}"><header><p>第${n + 1}話　${h(ep.room)}</p><h2>${h(ep.title)}</h2><p>学ぶこと：${h(ep.chap)}</p></header>
-<div class="scene">${ep.scene.map(([w, t]) => w ? `<p class="say"><b>${w}</b><span>${h(t)}</span></p>` : `<p class="act">${h(t)}</p>`).join("")}</div>
+<div class="scene">${ep.scene.map(([w, t]) => w ? `<p class="say${w === me ? " me" : ""}"><b>${w}</b><span>${h(t)}</span></p>` : `<p class="act">${h(t)}</p>`).join("")}</div>
 <div class="study"><section><h3>種明かし</h3><pre tabindex="0"><code>${ep.code.lines.map(paint).join("\n")}</code></pre><ul>${ep.notes.map((t) => `<li>${h(t)}</li>`).join("")}</ul></section>
 <section><h3>ダジャレ帳</h3><dl>${ep.puns.map(([a, b, c]) => `<div><dt>${h(a)}</dt><dd><strong>${h(b)}</strong>${h(c)}</dd></div>`).join("")}</dl>
 <details><summary>思い出しクイズ：${h(ep.quiz[0])}</summary><p>${h(ep.quiz[1])}</p></details></section></div></article>`;

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>型思い</title>
+<meta name="claude:search" content="TypeScriptの基礎を、会社を舞台にした全16話の恋愛コメディで学ぶ読み物。物語はチャット画面のやりとりで進み、各話にコード例、解説、用語を覚えるダジャレ、クイズがある。最後に用語当ての札めくりがある。白地に黒とグレー。TypeScript入門、暗記帳。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;900&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{color-scheme:light;margin:0;background:#fff;color:#1a1a1a;font:16px/1.85 "Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,.act{font-family:"Zen Maru Gothic",sans-serif}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.2;margin:0 0 12px;font-weight:900}
+h2{font-size:clamp(27px,4vw,40px);line-height:1.3;margin:4px 0;font-weight:900}
+h3{font-size:18px;margin:0 0 12px}
+.wrap,article{max-width:1180px;margin:auto;padding:0 20px}
+.top{padding-top:44px}.top>p{max-width:42em;margin:0 0 28px}
+.rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rooms a{background:#ececec;border-radius:16px 16px 16px 4px;color:inherit;text-decoration:none;padding:12px 14px;min-height:84px;font-weight:700;line-height:1.5}
+.rooms a:hover{background:#1a1a1a;color:#fff}
+small{display:block;font-size:13px;font-weight:400;color:#595959}a:hover small{color:#ddd}
+.cast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;padding-top:16px}
+.cast p{margin:0;font-size:15px;line-height:1.7}.cast b{display:block;font:900 18px "Zen Maru Gothic",sans-serif}
+article{border-top:1px solid #1a1a1a;padding-block:52px;margin-top:36px}
+article header p{margin:0;color:#595959}
+.scene p{margin:0 0 14px}
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:center;padding-bottom:44px}.intro>div>p{max-width:36em}
+.phone{border:9px solid #1a1a1a;border-radius:38px;background:#e6e6e6;padding:22px 18px;width:100%;max-width:340px;justify-self:center;display:flex;flex-direction:column;gap:12px}
+.phone>b{text-align:center;border-bottom:1px solid #aaa;padding-bottom:12px}.phone p{margin:0;background:#fff;border-radius:18px 18px 18px 4px;padding:9px 15px;align-self:flex-start;line-height:1.6}
+.phone .me{align-self:flex-end;background:#1a1a1a;color:#fff;border-radius:18px 18px 4px 18px}.phone p:last-of-type{background:none;color:#1a1a1a;border:1px dashed #555}.phone small{text-align:right}
+.scene{max-width:680px;margin:28px auto 44px;background:#e6e6e6;border-radius:22px;padding:24px 20px 12px}
+.act{text-align:center;color:#444;font-weight:500;padding:6px 4%}
+.say b{display:block;font-size:13px;color:#555}.say span{display:inline-block;background:#fff;border-radius:18px 18px 18px 4px;padding:9px 16px;max-width:88%}
+.me{text-align:right}.me b{display:none}.say.me span{background:#1a1a1a;color:#fff;border-radius:18px 18px 4px 18px;text-align:left}
+.study{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:44px}
+pre{background:#f4f4f4;padding:18px;margin:0 0 18px;overflow-x:auto;font:14px/1.75 Consolas,Menlo,"Noto Sans JP",monospace}
+pre i{color:#666;font-style:normal}mark{background:#1a1a1a;color:#fff;padding:2px 4px}
+ul{padding-left:1.2em;margin:0}li{margin-bottom:8px}
+dl{margin:0}dl div{border-top:1px solid #ccc;padding:10px 0}dt{font-weight:700}dd{margin:0;font-size:15px;color:#595959}
+dd strong{display:block;color:#1a1a1a;font:500 18px/1.6 "Zen Maru Gothic",sans-serif}
+details{background:#ececec;padding:14px 16px;margin-top:14px}summary{cursor:pointer;font-weight:700}details p{margin:10px 0 0}
+#review{background:#ececec;padding-block:56px;margin-top:40px}#review p{max-width:42em}
+.cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.cards li{margin:0}
+button{font:inherit;cursor:pointer;min-height:44px}
+.cards button{width:100%;height:100%;min-height:150px;text-align:left;background:#fff;color:#1a1a1a;border:0;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.cards strong{font:500 18px/1.55 "Zen Maru Gothic",sans-serif}.cards span{font-weight:700;visibility:hidden}[aria-expanded=true] span{visibility:visible}
+#all{background:#1a1a1a;color:#fff;border:0;padding:8px 20px;margin-bottom:18px}
+:focus-visible{outline:3px solid #777;outline-offset:2px}
+footer{padding-block:32px;font-size:14px;color:#595959}footer a{color:#1a1a1a}
+@media(max-width:820px){.intro{grid-template-columns:minmax(0,1fr)}.study{grid-template-columns:minmax(0,1fr)}.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div class="wrap top"><div class="intro"><div><h1>型思い</h1>
+<p>「今夜 "7" + 1 時に」。返ってきたのは「71時は、来ません」。言葉の種類に厳しすぎる男に恋をした会社員の、不器用な16話。恋の行き違いを追ううちに、TypeScript の基礎が身につきます。黒く塗ったコードの行は、エラーになる行です。</p>
+<div class="cast"><p><b>片山ひとえ</b>総務部。一途。あなたの分身。</p><p><b>堅井誠</b>開発部。型に厳しい。TypeScript のような男。</p><p><b>ユニ</b>親友。場合分けの達人。</p><p><b>江仁井</b>同僚。「誰でも縁いいよ〜」。any の化身。</p></div></div>
+<div class="phone" role="img" aria-label="ひとえと堅井のチャット画面。今夜7+1時の誘いに、71時は来ませんと返事"><b>堅井 誠</b><p class="me">今夜 "7" + 1 時で<br>お願いします！</p><p>71時は、来ません。</p><p class="me">えっ</p><p>"7" は文字です。</p><p class="me">（好き）</p><small>最後の1件は未送信</small></div></div>
+<nav class="rooms" aria-label="各話へ">{{rooms}}</nav></div>
+{{eps}}
+<section id="review"><div class="wrap"><h2>ダジャレから用語を当てる</h2><p>全{{count}}枚。ダジャレだけを見て、用語と意味を声に出してから札をめくる。</p><button id="all" type="button" aria-pressed="false">すべてめくる</button><ul class="cards">{{cards}}</ul></div></section>
+<footer class="wrap">章の並びは「<a href="https://typescriptbook.jp/reference">サバイバルTypeScript</a>」（YYTypeScript）の「読んで学ぶTypeScript」に合わせています。物語、解説、コード例、ダジャレは書き下ろしで、同書の公式の教材ではありません。正確で詳しい説明は同書をご覧ください。</footer>
+<script>{
+const cards=[...document.querySelectorAll('.cards button')],all=document.getElementById('all');
+const set=(b,v)=>b.setAttribute('aria-expanded',v);
+cards.forEach(b=>b.addEventListener('click',()=>set(b,b.getAttribute('aria-expanded')!=='true')));
+all.addEventListener('click',()=>{const v=all.getAttribute('aria-pressed')!=='true';all.setAttribute('aria-pressed',v);all.textContent=v?'すべて伏せる':'すべてめくる';cards.forEach(b=>set(b,v))});
+}</script></body></html>
